@@ -1,0 +1,11 @@
+# This file records the segment order used by Manim.
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/18ffd178c80ea623ac46d3ad5a5cb66199fdfe297b6d777c0a136b9f2f554daf.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/d5622e7999445d1b068b132edd0cfecbc022aa80a3c2b78ee50c359a9e81742d.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/bd0ba1b39ef20ce8e9d126c920c2e6288e4bba7bd55d57b37ecbf2cb73f7ac69.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/a1f9ced4dccb35f1ce6e9f84dd22cc1b5e61aef2d83e12521539a4f0eadc3c09.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/5d0a882b0aa9aba37fb6856f53e23bd629b06c8e4d0ad3e81d227c2c337f1c8e.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/79cc996fdd4525ff5798c9067db8357c14c8c9fe663ea1e0fb84025a4505143e.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/c9a251978fc3d386c3560ae4d9aa4b538b873a98d4f21bc15a6ebb905e146249.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/c6dee3d28e350577f775a34ce19bf5f79345710d57a043bd2fb21c23e53838e2.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/7ca3cdd6bf5e3d9c4b61dbf8999f9db658d5e2a219c6139b1425aa9aa4cf2a8e.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/SideBySideParameterizations/b7b36e7f1e33215106243105357c55400e265d9383a6e588197ef838635876b3.mp4'

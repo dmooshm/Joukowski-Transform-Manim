@@ -1,0 +1,11 @@
+# This file records the segment order used by Manim.
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/2a644e948cfaf862dacc0e38039cc2725c68970623a050e2a9966ca89a8d2dcd.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/ae07746a7597bb54a84b0ea59a66f8c530bed728e17944d16fc7066403f0ea1f.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/40d771aeda2b5ef06d0746a3d657fe2c8db0c01feab933108eac79efb4e1359a.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/0228ed7fd0590687df23151e365f861509024160028e13d8e2b1151a0176d169.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/e4251a7c935b2e796983844b63afba6cbe3d3aacd2bb52b62191ce2b07035e14.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/0f8fbd375aebfbd5d20ae4c8e76bb46d0982cbf81d1530d773919b697d517ced.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/dfe6d4c41df9fed0ad36a2dae073fdb2c1dff3c19c3caa66c192b88372557ca6.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/e91ec261e92712c003bcbc057d1a162fc8bec20790e7e268cda3d7f488301719.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/4120db303ce3821d4e6cd448c9ebb561622b26bc14d17b34fecac3d3b9d32b83.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/IMTHEGOAT/b3a69836063612f056639687f479f4be40f8338accf0d956ff27ec1b8696ad0c.mp4'

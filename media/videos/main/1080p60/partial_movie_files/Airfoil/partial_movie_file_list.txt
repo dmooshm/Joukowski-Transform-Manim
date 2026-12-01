@@ -1,0 +1,6 @@
+# This file records the segment order used by Manim.
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/Airfoil/b9819a0937298e671be5bc92e53544356682dd37089e0a8aa755bf3cb510d85f.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/Airfoil/1656119193877948750339331fac81834c05add528c6ffbb0388e50742ffad91.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/Airfoil/442db101585812f50c0c8ca4c32923084b07fc3e11df411be4556f77f93ca65c.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/Airfoil/6dda7af449f8ba2f3c6d4096a09897a29e0ba27a2c5e8a70529d33f4f2a1895a.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/Airfoil/3a13e68ae42f1d12075cfd0ffa8ee1b9b0ddc5ac9cf37cce4281baea8e3eedc9.mp4'

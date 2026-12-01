@@ -1,0 +1,2 @@
+# This file records the segment order used by Manim.
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/PolarVectorField/b799503efd00a27a0a6c4ecd551bba726648d12cd9b7d12c47adea5887ea70c2.mp4'

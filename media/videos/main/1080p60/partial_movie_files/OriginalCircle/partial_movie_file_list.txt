@@ -1,0 +1,7 @@
+# This file records the segment order used by Manim.
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/OriginalCircle/3e8d9d0ab5010036fba176b8b30ec60152d6864032b15c14a6569a67b2941c8e.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/OriginalCircle/281713ea00d073053accd6c7e10c14e9ee0a902cdb3edfb803ff1596e887d30f.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/OriginalCircle/9365e68dc54208ebbfc9466bfc72583146147d31f376132a25144ee7a4887a09.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/OriginalCircle/f86326cf4476a692629b461823999643fccd30fa4f87ea4f492e0b059807a707.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/OriginalCircle/fdb6de17804d91187a4d4fad74aacc10941437ef54052dffefe4ac2bc9c9c686.mp4'
+file 'file:c:/Users/moosf/OneDrive/Desktop/Joukowski/media/videos/main/1080p60/partial_movie_files/OriginalCircle/b51d55940f223f771202588539ddfcffdcdd7c46de6722f65bfe7c9d538420a6.mp4'
