@@ -449,7 +449,7 @@ class Params(Scene):
         radius_display = always_redraw(get_radius_text)
 
         offset_text_l1 = Text('Circle offset by z;').scale(0.5)
-        offset_text_l2 = MathTex(r"z = a - Re^{-i \beta}").scale(0.75).next_to(offset_text_l1, DOWN, buff=0.2).set_color(YELLOW)
+        offset_text_l2 = MathTex(r"z = 1 - Re^{-i \beta}").scale(0.75).next_to(offset_text_l1, DOWN, buff=0.2).set_color(YELLOW)
 
         circle_formula = MathTex(r"z = R[e^{i\theta}-e^{-i\beta}]").scale(0.6).next_to(z_plane, DOWN, buff=0.3).set_color(PINK)
 
@@ -762,3 +762,254 @@ class Airflow(Scene):
         zeta_stream_lines.start_animation(warm_up=True, flow_speed=U)
         self.wait(6)
 
+#----------------------------------------------------------------------------------------
+#----------------------SCENE!!!--------------------------------------------------------------------------
+
+class ModelingAirflow(Scene):
+
+    def construct(self):
+        R = 1.1
+        U = 1
+        alpha = PI/36
+        a = 1
+        beta = PI/30
+        gamma = -4 * PI * U * R * np.sin(alpha + beta)
+        z_0 = a - R * np.e**(-1j*beta)
+        x_0, y_0 = z_0.real, z_0.imag
+
+        header = Text('Modeling Airflow with Joukowski').to_edge(UP, buff=0.35)
+
+#----------------Z Plane-------------------------------------------
+
+        z_scale_y = 3
+        z_scale_x = z_scale_y * 1.5
+
+        z_plane = ComplexPlane(
+            x_range=[-6, 6, 2],
+            y_range=[-4, 4, 2],
+            x_length=z_scale_x,
+            y_length=z_scale_y,
+            background_line_style={
+                "stroke_color": TEAL,
+                "stroke_width": 1,
+                "stroke_opacity": 0.3,
+            },
+        )
+        z_plane.add_coordinates()
+        z_plane.to_edge(LEFT, buff=0.75)
+
+        z_x_min, z_y_min, _ = z_plane.c2p(-6, -4)
+        z_x_max, z_y_max, _ = z_plane.c2p(6, 4)
+        z_unit_scale = z_plane.get_x_unit_size()
+
+        def circle_param(theta):
+            z = 1 + R * (np.exp(1j * theta) - np.exp(-1j * beta))
+            return z_plane.n2p(z)
+
+        circle = ParametricFunction(
+            circle_param,
+            t_range=[-beta, 2 * PI - beta],
+            color = PINK,
+        )
+        circle.set_fill(PINK, opacity=0.2)
+
+        z_title = Tex(r"z Plane").scale(0.75).next_to(z_plane, UP, buff=0.2)
+
+        def z_func(p):
+            z = z_plane.p2n(p) - z_0
+            x, y = z.real, z.imag
+            r_sq = (x)**2 + (y)**2
+
+            if r_sq < R**2:
+                return np.array([0.0, 0.0, 0.0])
+
+            #x and y are ALREADY transformed
+            vx = U * np.cos(alpha) - U * R**2 * ((x**2 - y**2) * np.cos(alpha) + 2 * (x * y) * np.sin(alpha)) / (x**2 + y**2)**2 - (gamma * y) / (2 * PI * (x**2 + y**2))
+            vy = U * np.sin(alpha) - U * R**2 * (2 * (x * y) * np.cos(alpha) - (x**2 - y**2) * np.sin(alpha)) / (x**2 + y**2)**2 + (gamma * x) / (2 * PI * (x**2 + y**2))
+            return np.array([vx, vy, 0.0]) * z_unit_scale
+
+        z_field = ArrowVectorField(
+            z_func,
+            x_range=[z_x_min, z_x_max, 0.5],
+            y_range=[z_y_min, z_y_max - z_unit_scale, 0.5],
+        )
+        z_field.set_color(RED_C)
+
+        z_stream_lines = StreamLines(
+            z_func,
+            x_range=[z_x_min, z_x_max - 3 * z_unit_scale, 0.25],
+            y_range=[z_y_min, z_y_max - 0.5 * z_unit_scale, 0.1],
+            stroke_width=3.5,
+            max_anchors_per_line=30,
+            # virtual_time=3,
+            # colors=[BLUE_D, TEAL, GREEN, YELLOW, RED],
+            # min_color_scheme_value = 0.0,
+            # max_color_scheme_value = 2.382 * z_unit_scale,
+            color = BLUE_D,
+            opacity=0.75,
+        )
+
+        divider = Line(UP*2, DOWN*2, stroke_width=2).shift(LEFT*1)
+
+        complex_velocity_formula = MathTex(r"\overline{(\frac{df}{dz})}=\text{complex velocity; let } z'= z-z_0").scale(0.5).next_to(divider, RIGHT, buff=1.25).shift(UP*2).set_color(YELLOW)
+        f_prime_velocity = MathTex(r"f(z)=Uz'e^{-i\alpha}+\frac{UR^2e^{i\alpha}}{z'}+\frac{-i\Gamma}{2\pi}\ln{(\frac{z'e^{-i\alpha}}{R})}").scale(0.5).next_to(complex_velocity_formula, DOWN, buff=0.25)
+        derivative_f_prime_velocity = MathTex(r"\frac{df}{dz} = Ue^{-i\alpha}-\frac{UR^2e^{i\alpha}}{z'^2}-\frac{i\Gamma}{2\pi z'}").scale(0.5).next_to(f_prime_velocity, DOWN, buff=0.25)
+        complex_velocity = MathTex(r"\text{complex velocity} = \overline{(\frac{df}{dz})} = Ue^{i\alpha} - \frac{UR^2e^{-i\alpha}}{\overline{z'}^2}+\frac{i\Gamma}{2\pi \overline{z'}}").scale(0.5).next_to(derivative_f_prime_velocity, DOWN, buff=0.25)
+
+#----------------Zeta Plane-------------------------------------------
+
+        zeta_scale_y = 3
+        zeta_scale_x = zeta_scale_y * 1.5
+
+        zeta_plane = ComplexPlane(
+            x_range=[-6, 6, 2],
+            y_range=[-4, 4, 2],
+            x_length=zeta_scale_x,
+            y_length=zeta_scale_y,
+            background_line_style={
+                "stroke_color": TEAL,
+                "stroke_width": 1,
+                "stroke_opacity": 0.3,
+            },
+        )
+        zeta_plane.add_coordinates()
+        zeta_plane.to_edge(LEFT, buff=0.75)
+
+        zeta_x_min, zeta_y_min, _ = zeta_plane.c2p(-6, -4)
+        zeta_x_max, zeta_y_max, _ = zeta_plane.c2p(6, 4)
+        zeta_unit_scale = zeta_plane.get_x_unit_size()
+
+        def airfoil_param(theta):
+            zeta = 1 + R * (np.exp(1j * theta) - np.exp(-1j * beta)) + (1 + R * (np.exp(1j * theta) - np.exp(-1j * beta)))**(-1)
+            return zeta_plane.n2p(zeta)
+
+        airfoil = ParametricFunction(
+            airfoil_param,
+            t_range=[-beta, 2* PI - beta],
+            color = PINK,
+        )
+        airfoil.set_fill(PINK, opacity=0.2)
+
+        zeta_title = Tex(r"$\zeta$ Plane").scale(0.75).next_to(zeta_plane, UP, buff=0.2)
+
+        def zeta_func(p):
+
+            zeta = zeta_plane.p2n(p)
+
+            root = np.sqrt(complex(zeta**2 - 4))
+            z1 = (zeta + root) / 2
+            z2 = (zeta - root) / 2
+            z = z1 if abs(z1 - z_0) >= abs(z2 - z_0) else z2
+
+            zx, zy = z.real, z.imag
+
+            dx, dy = zx - x_0, zy - y_0
+            r_sq = dx**2 + dy**2
+
+            if r_sq <= R**2:
+                return np.array([0.0, 0.0, 0.0])
+
+            vx = U * np.cos(alpha) - U * R**2 * ((dx**2 - dy**2) * np.cos(alpha) + 2 * (dx * dy) * np.sin(alpha)) / (dx**2 + dy**2)**2 - (gamma * dy) / (2 * PI * (dx**2 + dy**2))
+            vy = U * np.sin(alpha) - U * R**2 * (2 * (dx * dy) * np.cos(alpha) - (dx**2 - dy**2) * np.sin(alpha)) / (dx**2 + dy**2)**2 + (gamma * dx) / (2 * PI * (dx**2 + dy**2))
+            
+            jx = 1 - (zx**2 - zy**2) / (zx**2 + zy**2)**2
+            jy = (2 * zx * zy) / (zx**2 + zy**2)**2
+
+            denom = jx**2 + jy**2
+            if denom < 1e-8:
+                return np.array([0.0, 0.0, 0.0])
+
+            Vx = (vx * jx - vy * jy) / (jx**2 + jy**2)
+            Vy = (vx * jy + vy * jx) / (jx**2 + jy**2)
+
+            return np.array([Vx, Vy, 0.0]) * zeta_unit_scale
+
+        zeta_field = ArrowVectorField(
+            zeta_func,
+            x_range=[zeta_x_min, zeta_x_max, 0.5],
+            y_range=[zeta_y_min, zeta_y_max - zeta_unit_scale, 0.5],
+        )
+        zeta_field.set_color(RED_C)
+
+        zeta_stream_lines = StreamLines(
+            zeta_func,
+            x_range=[zeta_x_min, zeta_x_max - 3 * zeta_unit_scale, 0.25],
+            y_range=[zeta_y_min, zeta_y_max - 0.5 * zeta_unit_scale, 0.1],
+            stroke_width=3.5,
+            max_anchors_per_line=30,
+            # colors=[BLUE_D, TEAL, GREEN, YELLOW, RED],
+            # min_color_scheme_value=0.0,
+            # max_color_scheme_value=1.714 * zeta_unit_scale,
+            color = [BLUE_D],
+            opacity=0.75,
+        )
+
+        zeta_velocity = MathTex(r"\overline{(\frac{df}{d\zeta})}=\text{complex velocity}").scale(0.5).shift(RIGHT*3).shift(UP*2).set_color(YELLOW)
+        chain_rule = MathTex(
+            r"=\overline{(", r"\frac{df}{dz}\cdot\frac{dz}{d\zeta})}=\overline{(",
+            r"\frac{df}{dz}", r"/", r"\frac{d\zeta}{dz}", r")}"
+        ).scale(0.5).next_to(zeta_velocity, DOWN, buff=0.25)
+        chain_rule.set_color_by_tex(r"\frac{df}{dz}", BLUE)
+        chain_rule.set_color_by_tex(r"\frac{d\zeta}{dz}", GREEN)
+        dfdz = MathTex(r"\frac{df}{dz} = Ue^{-i\alpha}-\frac{UR^2e^{i\alpha}}{z'^2}+\frac{i\Gamma}{2\pi z'}").scale(0.5).next_to(chain_rule, DOWN, buff=0.25).set_color(BLUE)
+        dzetadzl1 = MathTex(r"\frac{d}{dz}(\zeta) = \frac{d}{dz}(z+\frac{1}{z})").scale(0.5).next_to(dfdz, DOWN, buff=0.25).set_color(GREEN)
+        dzetadzl2 = MathTex(r"\frac{d\zeta}{dz} = 1-\frac{1}{z^2}").scale(0.5).next_to(dzetadzl1, DOWN, buff=0.25).set_color(GREEN)
+        dfdz_final = MathTex(r"\frac{df}{dz}/\frac{d\zeta}{dz}=[Ue^{-i\alpha}-\frac{UR^2e^{i\alpha}}{z'^2}-\frac{i\Gamma}{2\pi z'}]\cdot[1-\frac{1}{z^2}]^{-1}").scale(0.5).next_to(dzetadzl2, DOWN, buff=0.25)
+        dfdz_conjugate = MathTex(r"\overline{(\frac{df}{d\zeta})}=\text{complex velocity}=[Ue^{i\alpha}-\frac{UR^2e^{-i\alpha}}{\overline{z'}^2}+\frac{i\Gamma}{2\pi \overline{z'}}]\cdot[1-\frac{1}{\overline{z}^2}]^{-1}").scale(0.5).next_to(dfdz_final, DOWN, buff=0.25)
+
+
+#------------Sequencing----------------------------------------
+        self.play(Create(header))
+        self.play(Create(z_plane))
+        self.play(Create(z_title))
+        self.play(Create(circle))
+        self.play(Create(divider))
+
+        self.play(Create(complex_velocity_formula))
+        self.play(Create(f_prime_velocity))
+        self.play(Create(derivative_f_prime_velocity))
+        self.play(Create(complex_velocity))
+
+        self.wait(2)
+        self.play(*[GrowArrow(vec) for vec in z_field])
+        self.wait(3)
+        self.add(z_stream_lines)
+        z_stream_lines.start_animation(warm_up=True, flow_speed=U)
+        self.wait(6)
+        z_math_equations = VGroup(complex_velocity_formula, f_prime_velocity, derivative_f_prime_velocity, complex_velocity)
+        self.play(
+            Uncreate(z_math_equations),
+            FadeOut(divider)
+        )
+        self.wait(2)
+
+        zeta_group = VGroup(zeta_plane, zeta_title, airfoil)
+        zeta_group.to_edge(RIGHT, buff=0.75)
+        self.play(
+            Create(zeta_group)
+        )
+        self.wait(2)
+        self.play(
+            Uncreate(z_stream_lines),
+            Uncreate(z_field),
+            Uncreate(z_plane),
+            Uncreate(z_title),
+            Uncreate(circle),
+        )
+        self.wait(1.5)
+        self.play(zeta_group.animate.to_edge(LEFT, buff=0.75))
+        self.play(FadeIn(divider))
+        self.wait(2)
+        self.play(Create(zeta_velocity))
+        self.play(Create(chain_rule))
+        self.play(Create(dfdz))
+        self.play(Create(dzetadzl1))
+        self.play(Create(dzetadzl2))
+        self.play(Create(dfdz_final))
+        self.play(Create(dfdz_conjugate))
+        self.wait(2)
+        self.play(*[GrowArrow(vec) for vec in zeta_field])
+        self.wait(3)
+        self.add(zeta_stream_lines)
+        zeta_stream_lines.start_animation(warm_up=True, flow_speed=U)
+        self.wait(6)
