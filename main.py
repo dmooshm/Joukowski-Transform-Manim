@@ -558,7 +558,26 @@ class Params(Scene):
         )
         self.play(FadeOut(tracing_dot))
         self.wait(2)
-        
+        self.play(
+            beta_tracker.animate.set_value(PI/18),
+            run_time = 3
+        )
+        self.wait(1)
+        self.play(
+            R_tracker.animate.set_value(1.3),
+            run_time=3
+        )
+        self.wait(2)
+        self.play(
+            beta_tracker.animate.set_value(PI/30),
+            run_time = 3
+        )
+        self.wait(1)
+        self.play(
+            R_tracker.animate.set_value(1.1),
+            run_time=3
+        )
+        self.wait(2)
 
 #----------------------------------------------------------------------------------------
 #----------------------SCENE!!!--------------------------------------------------------------------------
