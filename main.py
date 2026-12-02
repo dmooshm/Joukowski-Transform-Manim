@@ -168,7 +168,6 @@ class ComplexCylinder(Scene):
         stream_lines.start_animation(warm_up=True, flow_speed=U)
         self.wait(6)
 
-
 class Airfoil(Scene):
 
     def construct(self):
@@ -258,139 +257,313 @@ class Airfoil(Scene):
         stream_lines.start_animation(warm_up=True, flow_speed=U)
         self.wait(6)
 
+class Question(Scene):
 
-class SideBySideParameterizations(Scene):
     def construct(self):
         R = 1.1
         U = 1
-        alpha = 0
+        alpha = PI/36
         a = 1
         beta = PI/30
-        gamma = -4 * PI * U * R * np.sin(alpha + beta)
-        zrangex = 6
-        zrangey = 4
-        zetarangex = 6
-        zetarangey = 4
-        z_0 = a - R * np.e**(-1j*beta)
-        x_0, y_0 = z_0.real, z_0.imag
 
+#----------------Z Plane-------------------------------------------
+
+        z_scale = 5
         z_plane = ComplexPlane(
-            x_range=[-zrangex, zrangex, 1],
-            y_range=[-zrangey, zrangey, 1],
-            x_length=5,
-            y_length=((2*zrangey*5)/(2*zrangex)),
-            background_line_style={
-                "stroke_color": TEAL,
-                "stroke_width": 1,
-                "stroke_opacity": 0.3,
-            },
-        ).add_coordinates(
-            *[x for x in range(-6, 7) if x%3 == 0],
-            *[complex(0, y) for y in range(-4, 5, 4) if y != 0],
-        )
-
-        zeta_plane = ComplexPlane(
-            x_range=[-7, 7, 1],
-            y_range=[-4, 4, 1],
-            x_length=5,
-            y_length=8 * (5/14),
+            x_range=[-3, 3, 1],
+            y_range=[-3, 3, 1],
+            x_length=z_scale,
+            y_length=z_scale,
             background_line_style={
                 "stroke_color": TEAL,
                 "stroke_width": 1,
                 "stroke_opacity": 0.3,
             },
         )
-
-        z_title = MathTex("z \\text{ Plane}").next_to(z_plane, UP)
-        zeta_title = MathTex("\\zeta\\text{ Plane}; \\zeta=z+\\frac{1}{z}").next_to(zeta_plane, UP)
-
-
-        z_val = 1 + 1j
-        zeta_val = 1 + 1j
-
-######### z plane
+        z_plane.add_coordinates()
+        z_plane.to_edge(LEFT, buff=1.5)
 
         def circle_param(theta):
             z = 1 + R * (np.exp(1j * theta) - np.exp(-1j * beta))
             return z_plane.n2p(z)
 
-        zcircle = ParametricFunction(
+        circle = ParametricFunction(
             circle_param,
             t_range=[-beta, 2 * PI - beta],
-            color = YELLOW,
-        )
-        zcircle.set_fill(YELLOW, opacity=0.2)
-
-        x_min, x_max = z_plane.get_left()[0], z_plane.get_right()[0]
-        y_min, y_max = z_plane.get_bottom()[1], z_plane.get_top()[1]
-
-
-        def func(p):
-            z = z_plane.p2n(p)
-            x, y = z.real - x_0, z.imag - y_0
-            r_sq = (x)**2 + (y)**2
-
-            if r_sq < R**2:
-                return np.array([0.0, 0.0, 0.0])
-
-            vx = U * np.cos(alpha) - U * R**2 * ((x**2 - y**2) * np.cos(alpha) + 2 * (x * y) * np.sin(alpha)) / (x**2 + y**2)**2 - (gamma * y) / (2 * PI * (x**2 + y**2))
-            vy = U * np.sin(alpha) - U * R**2 * (2 * (x * y) * np.cos(alpha) - (x**2 - y**2) * np.sin(alpha)) / (x**2 + y**2)**2 + (gamma * x) / (2 * PI * (x**2 + y**2))
-            return z_plane.n2p(complex(vx, vy)) - z_plane.n2p(0)
-
-        z_field = ArrowVectorField(
-            func,
-            x_range=[x_min, x_max-(5/12), 0.35],
-            y_range=[y_min+(5/12), y_max-(5/24), 0.2],
+            color = PINK,
         )
 
-        z_field.set_color(WHITE)
+#------------Zeta Plane------------------------------------------
 
-        z_stream_lines = StreamLines(
-            func,
-            x_range=[x_min, x_max-(5/4), 0.1],
-            y_range=[y_min+(5/12), y_max-(5/24), 0.1],
-            stroke_width=2,
-            max_anchors_per_line=30,
-            # virtual_time=3,
-            colors=[BLUE, GREEN, YELLOW, RED],
-            min_color_scheme_value=0.1 * U * 5/12,
-            max_color_scheme_value=2.0 * U * 5/12,
+        zeta_scale = 5
+        zeta_plane = ComplexPlane(
+            x_range=[-3, 3, 1],
+            y_range=[-3, 3, 1],
+            x_length=zeta_scale,
+            y_length=zeta_scale,
+            background_line_style={
+                "stroke_color": TEAL,
+                "stroke_width": 1,
+                "stroke_opacity": 0.3,
+            },
+        )
+        zeta_plane.add_coordinates()
+        zeta_plane.to_edge(RIGHT, buff=0.75)
+
+        def airfoil_param(theta):
+            zeta = 1 + R * (np.exp(1j * theta) - np.exp(-1j * beta)) + (1 + R * (np.exp(1j * theta) - np.exp(-1j * beta)))**(-1)
+            return zeta_plane.n2p(zeta)
+
+        airfoil = ParametricFunction(
+            airfoil_param,
+            t_range=[-beta, 2* PI - beta],
+            color = PINK,
         )
 
-######### zeta plane
+        arrow = Arrow(
+            start = LEFT,
+            end = RIGHT,
+            buff = 3,
+            tip_shape = StealthTip,
+            stroke_width = 3
+        )
 
+        question_mark = Text('?').scale(1.5).next_to(arrow, UP)
 
-######### sequencing
-        z_group = VGroup(z_plane, z_title, zcircle)
-        zeta_group = VGroup(zeta_plane, zeta_title)
+        text = Text('The Joukowski Transform!').scale(1).next_to(arrow, DOWN, buff = 1.25)
+
+#------------Sequencing----------------------------------------
+
+        self.play(
+            Create(circle), 
+            Create(airfoil),
+            run_time=4, 
+            rate_functions=linear,
+            )
+        # self.play(Create(airfoil), run_time=6, rate_functions=linear)
+        self.wait(2)
+        self.play(
+            Create(arrow),
+            Create(question_mark)
+        )
+        self.wait(3)
+        self.play(Create(text))
+        self.wait(2)
+
+#----------------------------------------------------------------------------------------
+#----------------------SCENE!!!--------------------------------------------------------------------------
+
+class Params(Scene):
+
+    def construct(self):
+        U = 1
+        alpha = PI/36
+        a = 1
+
+        R_tracker = ValueTracker(1.1)
+        beta_tracker = ValueTracker(PI/30)
+
+        header = Text('What is the Joukowski Transform?').to_edge(UP, buff=0.35)
+
+#----------------Z Plane-------------------------------------------
+
+        z_scale = 4
+        z_plane = ComplexPlane(
+            x_range=[-3, 3, 1],
+            y_range=[-3, 3, 1],
+            x_length=z_scale,
+            y_length=z_scale,
+            background_line_style={
+                "stroke_color": TEAL,
+                "stroke_width": 1,
+                "stroke_opacity": 0.3,
+            },
+        )
+        z_plane.add_coordinates()
+        z_plane.to_edge(LEFT, buff=0.75)
+        z_plane.shift(DOWN * 0.25)
+
+        def get_circle():
+            R = R_tracker.get_value()
+            beta = beta_tracker.get_value()
+
+            def circle_param(theta):
+                z = 1 + R * (np.exp(1j * theta) - np.exp(-1j * beta))
+                return z_plane.n2p(z)
+
+            return ParametricFunction(
+                circle_param,
+                t_range=[-beta, 2 * PI - beta],
+                color = PINK,
+            )
+
+        def get_circle_center():
+            R = R_tracker.get_value()
+            beta = beta_tracker.get_value()   
+
+            center = 1 - R * np.exp(-1j * beta)
+
+            return Dot(point=z_plane.n2p(center), color=PINK, radius=0.03)
+
+        def get_z_0_line():
+            R = R_tracker.get_value()
+            beta = beta_tracker.get_value()   
+
+            center = 1 - R * np.exp(-1j * beta)
+            origin = 0 + 0j
+
+            start_pt = z_plane.n2p(origin)
+            end_pt = z_plane.n2p(center)
+
+            return Line(start_pt, end_pt, color = YELLOW)
+
+        def get_radius():
+            R = R_tracker.get_value()
+            beta = beta_tracker.get_value()   
+
+            center = 1 - R * np.exp(-1j * beta)
+            point = 1 + 0j
+
+            start_pt = z_plane.n2p(center)
+            end_pt = z_plane.n2p(point)
+
+            return Line(start_pt, end_pt, color = BLUE)
+
+        circle = always_redraw(get_circle)
+        circle_center = always_redraw(get_circle_center)
+        z_0_line = always_redraw(get_z_0_line)
+        radius_line = always_redraw(get_radius)
+
+        z_title = Tex(r"z Plane").scale(0.75).next_to(z_plane, UP, buff=0.2)
+
+        def get_beta_text():
+            beta_denom = round((beta_tracker.get_value() * 1/PI)**(-1))
+            text = MathTex(rf"\beta = \frac{{\pi}}{{{beta_denom}}}").scale(0.75).set_color(YELLOW).next_to(header, DOWN, buff=0.5)
+            return text
+        beta_display = always_redraw(get_beta_text)
+
+        def get_radius_text():
+            radius = round(R_tracker.get_value(), 2)
+            text = MathTex(rf"R = {radius}").scale(0.75).set_color(BLUE).next_to(beta_display, DOWN, buff=0.25)
+            return text
+        radius_display = always_redraw(get_radius_text)
+
+        offset_text_l1 = Text('Circle offset by z;').scale(0.5)
+        offset_text_l2 = MathTex(r"z = a - Re^{-i \beta}").scale(0.75).next_to(offset_text_l1, DOWN, buff=0.2).set_color(YELLOW)
+
+        circle_formula = MathTex(r"z = R[e^{i\theta}-e^{-i\beta}]").scale(0.6).next_to(z_plane, DOWN, buff=0.3).set_color(PINK)
+
+        tracing_dot = Dot(point=get_circle().get_start(), color = PURPLE_C, radius = 0.1)
+
+        arrow = Arrow(
+            start = LEFT,
+            end = RIGHT,
+            buff = 3,
+            tip_shape = StealthTip,
+            stroke_width = 3
+        )
+        question_mark = Text('?').scale(0.6).next_to(arrow, UP, buff=0.1)
+
+        joukowski_transform = MathTex(r"\zeta = z + \frac{1}{z}").next_to(arrow, DOWN, buff=0.5)
+
+#------------Zeta Plane------------------------------------------
+
+        zeta_scale = 4
+        zeta_plane = ComplexPlane(
+            x_range=[-3, 3, 1],
+            y_range=[-3, 3, 1],
+            x_length=zeta_scale,
+            y_length=zeta_scale,
+            background_line_style={
+                "stroke_color": TEAL,
+                "stroke_width": 1,
+                "stroke_opacity": 0.3,
+            },
+        )
+        zeta_plane.add_coordinates()
+        zeta_plane.to_edge(RIGHT, buff=0.75)
+        zeta_plane.shift(DOWN * 0.25)
+
+        def get_airfoil():
+            R = R_tracker.get_value()
+            beta = beta_tracker.get_value()
+
+            def airfoil_param(theta):
+                zeta = 1 + R * (np.exp(1j * theta) - np.exp(-1j * beta)) + (1 + R * (np.exp(1j * theta) - np.exp(-1j * beta)))**(-1)
+                return zeta_plane.n2p(zeta)
+
+            return ParametricFunction(
+                airfoil_param,
+                t_range=[-beta, 2* PI - beta],
+                color = PINK,
+            )
+
+        airfoil = always_redraw(get_airfoil)
+
+        zeta_title = Tex(r"$\zeta$ Plane").scale(0.75).next_to(zeta_plane, UP, buff=0.2)
+
+        airfoil_formula = MathTex(r"\zeta = R[e^{i\theta}-e^{-i\beta}] + (R[e^{i\theta}-e^{-i\beta}])^{-1}").scale(0.6).next_to(zeta_plane, DOWN, buff=0.3).set_color(PINK)
+
+#------------Sequencing----------------------------------------
+
+        self.play(Create(header))
+        self.wait(2)
 
         self.play(
             Create(z_plane),
-            Write(z_title),
+            Create(circle),
+            Create(z_title)
         )
-        self.wait(1)
-        self.play(Create(zcircle))
-        self.wait(3)
-        self.play(z_group.animate.scale(1.5).shift(LEFT * 2), run_time=2)
-        self.wait(1)
-        z_field.scale(1.5).shift(LEFT * 2)
-        self.play(*[GrowArrow(vec) for vec in z_field])
-        self.wait(2)
-        z_stream_lines.scale(1.5).shift(LEFT * 2)
-        self.add(z_stream_lines)
-        z_stream_lines.start_animation(warm_up=True, flow_speed=U)
-        self.wait(6)
-
-
-        # self.play(z_group.animate.shift(LEFT * 4), run_time=2)
-        # self.wait(3)
-        # self.play(
-        #     Create(zeta_plane),
-        #     Write(zeta_title),
-        # )
         self.wait()
+        self.play(
+            Create(circle_center),
+            Create(radius_line),
+            Create(z_0_line),
+            Create(beta_display),
+            Create(radius_display),
+            Create(offset_text_l1),
+            Create(offset_text_l2),
+            Create(circle_formula)
+        )
+        self.wait(2)
+        self.play(
+            Uncreate(offset_text_l1),
+            Uncreate(offset_text_l2)
+        )
+        self.wait(3)
+        self.play(
+            Create(zeta_plane),
+            Create(zeta_title)
+        )
+        self.wait(2)
+        self.play(
+            Create(arrow),
+            Create(question_mark)
+        )
+        self.wait(2)
+        self.play(
+            Uncreate(question_mark),
+            Create(joukowski_transform)
+        )
+        self.wait(2)
+        self.play(
+            Create(airfoil_formula)
+        )
+        self.wait(2)
+        self.play( #PERFECT!
+            Create(airfoil),
+            MoveAlongPath(tracing_dot, get_circle()),
+            run_time = 6,
+            rate_functions=linear
+        )
+        self.play(FadeOut(tracing_dot))
+        self.wait(2)
+        
 
-class IMTHEGOAT(Scene):
+#----------------------------------------------------------------------------------------
+#----------------------SCENE!!!--------------------------------------------------------------------------
+
+class Airflow(Scene):
 
     def construct(self):
         R = 1.1
@@ -569,3 +742,4 @@ class IMTHEGOAT(Scene):
         self.add(zeta_stream_lines)
         zeta_stream_lines.start_animation(warm_up=True, flow_speed=U)
         self.wait(6)
+
