@@ -694,18 +694,15 @@ class Params(Scene):
         self.play(Create(header))
         self.wait(2)
 
-        # 0:03 z-plane
         self.play(
             Create(z_plane),
             Create(z_title)
         )
-        self.wait(6)  # -> 0:10
-
-        # 0:10 circle
+        self.wait(6)  
+        
         self.play(Create(circle))
-        self.wait(1)  # -> 0:12
+        self.wait(1)  
 
-        # 0:12 z_0 / offset text (same lifetime as before: 1s create + 2s hold, then removed)
         self.play(
             Create(circle_center),
             Create(radius_line),
@@ -719,48 +716,46 @@ class Params(Scene):
         self.play(
             Uncreate(offset_text_l1),
             Uncreate(offset_text_l2)
-        )  # ends 0:16
-        self.wait(11)  # -> 0:27
+        )  
+        self.wait(11)  
 
-        # 0:27 parameterization equation
+        
         self.play(Create(circle_formula))
-        self.wait(8)  # -> 0:36
+        self.wait(8)  
 
-        # 0:36 zeta plane
+        
         self.play(
             Create(zeta_plane),
             Create(zeta_title)
         )
-        self.wait(2)  # -> 0:39
+        self.wait(2) 
 
         self.play(
             Create(arrow),
             Create(question_mark)
         )
-        self.wait(2)  # -> 0:42
+        self.wait(2) 
 
-        # 0:42 zeta equation
+        
         self.play(
             Uncreate(question_mark),
             Create(joukowski_transform)
         )
-        self.wait(12)  # -> 0:55
+        self.wait(12) 
 
-        # 0:55 airfoil + tracing dot
+       
         self.play(
             Create(airfoil),
             MoveAlongPath(tracing_dot, get_circle()),
             run_time=6,
             rate_functions=linear
-        )  # ends 1:01
-        self.play(FadeOut(tracing_dot))  # ends 1:02
-        self.wait(6)  # -> 1:08
+        )  
+        self.play(FadeOut(tracing_dot))  
+        self.wait(6) 
 
-        # 1:08 airfoil parameterization equation
         self.play(Create(airfoil_formula))
-        self.wait(4)  # -> 1:13
+        self.wait(4)  
 
-        # 1:13 effects of beta and R begin
         self.play(
             beta_tracker.animate.set_value(PI/18),
             run_time=3
@@ -771,18 +766,7 @@ class Params(Scene):
             run_time=3
         )
         self.wait(2)
-        # self.play(
-        #     beta_tracker.animate.set_value(PI/30),
-        #     run_time=3
-        # )
-        # self.wait(1)
-        # self.play(
-        #     R_tracker.animate.set_value(1.1),
-        #     run_time=3
-        # )
-        # self.wait(2)
-
-        # --- everything below is unchanged ---
+        
         self.play(
             Uncreate(z_plane),
             Uncreate(circle),
@@ -1191,73 +1175,63 @@ class ModelingAirflow(Scene):
 
 
 #------------Sequencing----------------------------------------
-        # 0:00 header
         self.play(Create(header))
-        self.wait(5)  # -> 0:06
+        self.wait(5)  
 
-        # 0:06 z plane (plane, title, circle, divider: 4s total)
         self.play(Create(z_plane))
         self.play(Create(z_title))
         self.play(Create(circle))
-        self.play(Create(divider))  # -> 0:10
+        self.play(Create(divider)) 
 
-        # 0:10 z-plane equations
         self.play(Create(complex_velocity_formula))
         self.play(Create(f_prime_velocity))
         self.play(Create(derivative_f_prime_velocity))
-        self.play(Create(complex_velocity))  # -> 0:14
-        self.wait(34)  # -> 0:48
+        self.play(Create(complex_velocity)) 
+        self.wait(34)  
 
-        # 0:48 z vector field
-        self.play(*[GrowArrow(vec) for vec in z_field])  # -> 0:49
-        self.wait(1)  # -> 0:50
+        self.play(*[GrowArrow(vec) for vec in z_field])  
+        self.wait(1) 
 
-        # 0:50 z stream lines
         self.add(z_stream_lines)
         z_stream_lines.start_animation(warm_up=True, flow_speed=U)
-        self.wait(7)  # -> 0:57
+        self.wait(7) 
         z_math_equations = VGroup(complex_velocity_formula, f_prime_velocity, derivative_f_prime_velocity, complex_velocity)
         self.play(
             Uncreate(z_math_equations),
             FadeOut(divider)
-        )  # -> 0:58
-        self.wait(2)  # -> 1:00
+        ) 
+        self.wait(2) 
 
-        # 1:00 zeta plane
         zeta_group = VGroup(zeta_plane, zeta_title, airfoil)
         zeta_group.to_edge(RIGHT, buff=0.75)
-        self.play(Create(zeta_group))  # -> 1:01
-        self.wait(2)  # -> 1:03
+        self.play(Create(zeta_group)) 
+        self.wait(2)  
         self.play(
             Uncreate(z_stream_lines),
             Uncreate(z_field),
             Uncreate(z_plane),
             Uncreate(z_title),
             Uncreate(circle),
-        )  # -> 1:04
+        ) 
         self.play(
             zeta_group.animate.to_edge(LEFT, buff=0.75),
             FadeIn(divider)
-        )  # -> 1:05
+        )  
 
-        # 1:05 first set of zeta equations
         self.play(Create(zeta_velocity))
         self.play(Create(chain_rule))
         self.play(Create(dfdz))
         self.play(Create(dzetadzl1))
-        self.play(Create(dzetadzl2))  # -> 1:10
-        self.wait(8)  # -> 1:18
+        self.play(Create(dzetadzl2))  
+        self.wait(8)  
 
-        # 1:18 second set of zeta equations
         self.play(Create(dfdz_final))
-        self.play(Create(dfdz_conjugate))  # -> 1:20
-        self.wait(50)  # -> 2:10
+        self.play(Create(dfdz_conjugate))  
+        self.wait(50)  
 
-        # 2:10 zeta vector field
-        self.play(*[GrowArrow(vec) for vec in zeta_field])  # -> 2:11
-        self.wait(1)  # -> 2:12
+        self.play(*[GrowArrow(vec) for vec in zeta_field])  
+        self.wait(1) 
 
-        # 2:12 zeta stream lines
         self.add(zeta_stream_lines)
         zeta_stream_lines.start_animation(warm_up=True, flow_speed=U)
         self.wait(6)
@@ -1457,7 +1431,6 @@ class FindingCirculation(Scene):
 
 #---------sequencing-----------------------
 
-        # 0:00 opening
         self.play(
             Create(header),
             # Create(ex1_plane),
@@ -1467,8 +1440,8 @@ class FindingCirculation(Scene):
             Create(kutta_condition_l1),
             Create(kutta_condition_l2),
             Create(divider)
-        )  # -> 0:01
-        self.wait(2)  # -> 0:03
+        )  
+        self.wait(2)  
         self.add(ex1_stream_lines)
         ex1_stream_lines.start_animation(warm_up=True, flow_speed=U)
         self.add(ex2_stream_lines)
@@ -1476,10 +1449,10 @@ class FindingCirculation(Scene):
         self.play(
             Create(ex1_description),
             Create(ex2_description)
-        )  # -> 0:04
-        self.wait(2)  # -> 0:06
-        self.play(Create(kutta_condition_l3))  # -> 0:07
-        self.wait(2)  # -> 0:09
+        ) 
+        self.wait(2) 
+        self.play(Create(kutta_condition_l3))  
+        self.wait(2) 
         self.remove(
             ex1_stream_lines,
             ex2_stream_lines
@@ -1492,32 +1465,31 @@ class FindingCirculation(Scene):
             Uncreate(divider),
             Uncreate(ex1_description),
             Uncreate(ex2_description)
-        )  # -> 0:10
-        self.wait(34)  # -> 0:44 (was wait() = 1s)
+        )  
+        self.wait(34)  
 
-        # 0:44 shift upward + equations together
         self.play(
             kutta_condition_l3.animate.next_to(header, DOWN, buff=0.5),
             Create(calculations_l1),
             Create(calculations_l2),
             Create(calculations_l3),
             Create(calculations_l4)
-        )  # -> 0:45
-        self.wait(3)  # -> 0:48
+        )  
+        self.wait(3) 
         self.play(
             Uncreate(kutta_condition_l3),
             Uncreate(calculations_l1),
             Uncreate(calculations_l2),
             Uncreate(calculations_l3)
-        )  # -> 0:49
+        ) 
         self.play(calculations_l4.animate.next_to(header, DOWN, buff=0.2))  # -> 0:50
         self.play(
             Create(calculations_l5),
             Create(calculations_l6),
             Create(calculations_l7),
             Create(calculations_l8)
-        )  # -> 0:51
-        self.wait(60)  # -> 1:51 (was wait(3))
+        )  
+        self.wait(60)  
 
 #----------------------------------------------------------------------------------------
 #----------------------SCENE!!!--------------------------------------------------------------------------
